@@ -953,6 +953,48 @@ html.wxo{overflow:hidden}
 .wxdy .wxi{width:28px;height:28px}.wxdy .wxi svg{width:24px;height:24px}
 .wxf{margin-top:14px;font-size:11.5px;color:var(--mu);text-align:center}
 </style>
+<style id="nm99-css">
+/* ===== আল্লাহর ৯৯ নাম (নতুন ফিচার) ===== */
+#xk7{--tile:#E6EEF6}
+#pg-home>#xk7{grid-column:1/-1;flex-direction:row;text-align:left;min-height:0;padding:12px 16px;gap:14px}
+#pg-home>#xk7>div{flex:1;text-align:left}
+#pg-home>#xk7::after{margin:0 0 0 auto}
+#nm99{position:fixed;inset:0;z-index:9;background:rgba(5,4,16,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#nm99[hidden]{display:none}
+#nm99:not([hidden]){animation:mdFade .2s ease both}
+#nm99:not([hidden]) .mtb{animation:mdSheet .45s cubic-bezier(.34,1.3,.5,1) both}
+#nm99 .mts{overflow:auto;padding:2px 2px 6px}
+.nm-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nm-ttl{font-size:19px;font-weight:800;color:var(--ink)}
+.nm-cnt{font-size:15px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.nm-pr{height:4px;margin:8px 0 4px;border-radius:4px;background:var(--ln);overflow:hidden}
+.nm-pr i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#F2C14E,#FFE6A3);transition:width .5s}
+.nm-w{position:relative;width:min(86vw,330px);aspect-ratio:1;margin:6px auto 0}
+.nm-w>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#nmr{transform-origin:180px 180px;transition:transform .9s cubic-bezier(.3,.8,.3,1)}
+#nmr text{font:600 6.6px 'NoorNum','Hind Siliguri','Plus Jakarta Sans',system-ui,sans-serif;fill:rgba(255,255,255,.78);cursor:pointer;text-anchor:start;dominant-baseline:central}
+#nmr text.on{fill:#FFD66B;font-weight:800}
+#nmd circle{fill:rgba(255,255,255,.22)}#nmd circle.on{fill:#F2C14E}
+.nm-face{position:absolute;left:50%;top:50%;width:46%;transform:translate(-50%,-50%);text-align:center;color:#fff;pointer-events:none;line-height:1.25;-webkit-tap-highlight-color:transparent}
+.nm-ar{font-family:'Scheherazade New','Noto Naskh Arabic','Amiri Quran','Traditional Arabic',serif;font-weight:700;font-size:clamp(22px,8vw,30px);line-height:1.7;color:#FFD66B;direction:rtl;text-rendering:optimizeLegibility}
+.nm-ar.lg{font-size:clamp(16px,5.4vw,21px)}
+.nm-nm{font-size:clamp(14px,4.4vw,17px);font-weight:800;color:#fff}
+.nm-mean{margin:10px 6px 0;padding:10px 12px;border-radius:18px;text-align:center;background:var(--golds);border:1px solid var(--ln)}
+.nm-mean small{display:block;font-size:12.5px;font-weight:700;color:var(--mu);letter-spacing:.06em}
+.nm-mean b{display:block;margin-top:2px;font-size:clamp(19px,6vw,24px);font-weight:800;color:var(--ink);line-height:1.3}
+.nm-ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}
+.nm-ctl button{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--sf2);border:1px solid var(--ln);color:var(--ink)}
+.nm-ctl button svg{width:24px;height:24px;fill:currentColor}
+.nm-ctl button.nm-p{width:60px;height:60px;color:#fff;background:var(--cg);box-shadow:0 12px 22px -10px rgba(66,15,156,.8)}
+.nm-ctl button.nm-p svg{width:28px;height:28px}
+.nm-opt{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:12px}
+.nm-opt button{padding:9px 14px;border-radius:14px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px;background:var(--sf2);border:1px solid var(--ln);color:var(--ink)}
+.nm-opt button svg{width:18px;height:18px;fill:currentColor}
+.nm-opt button.on{background:var(--acg);color:var(--onac);border-color:transparent}
+.nm-hint{margin-top:10px;text-align:center;font-size:12.5px;color:var(--mu);line-height:1.6}
+@keyframes nmFl{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
+.nm-fl{animation:nmFl .55s cubic-bezier(.22,.8,.3,1) both}
+</style>
 </head>
 <body>
 <!-- ===== LOGIN 2/2 (শুরু): লগইন পেজ + লজিক ===== -->
@@ -1558,6 +1600,7 @@ ready(function(){
   <button class="card dm" type="button" id="xk3"><span class="ic" style="--t1:#9f7bff;--t2:#4c1d95"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="5" width="16.8" height="15.2" rx="3.2"/><path d="M3.6 10h16.8M8 3.4v3.2M16 3.4v3.2"/><path class="f" d="M15 17.6a3.4 3.4 0 11-3.9-4.8 2.8 2.8 0 003.9 4.8z"/></svg></span><div><b>হিজরি ক্যালেন্ডার</b><span class="mu">হিজরি তারিখ ও ইসলামি দিবস</span></div></button>
   <button class="card dm" type="button" id="xk6"><span class="ic" style="--t1:#34d399;--t2:#047857"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="5" width="16.8" height="15.2" rx="3.2"/><path d="M3.6 10h16.8M8 3.4v3.2M16 3.4v3.2"/><path class="f" d="M12 12.4c1.9 0 3 1.2 3 2.6 0 1.7-1.4 2.9-3 2.9s-3-1.2-3-2.9c0-1.4 1.1-2.6 3-2.6z"/></svg></span><div><b>বাংলা ক্যালেন্ডার</b><span class="mu">বঙ্গাব্দের তারিখ, ঋতু ও বিশেষ দিন</span></div></button>
   <button class="card dm" type="button" id="xk4"><span class="ic" style="--t1:#ffcb57;--t2:#b45309"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7.8c0-1.4 3.1-2.5 7-2.5s7 1.1 7 2.5-3.1 2.5-7 2.5-7-1.1-7-2.5z"/><path d="M5 7.8v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4M5 11.8v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4"/><path class="a" d="M12 7.2v.01M9 16.6l.01 0"/></svg></span><div><b>জাকাত ক্যালকুলেটর</b><span class="mu">সোনা-রুপা, নগদ ও ব্যবসার সম্পদ থেকে হিসাব</span></div></button>
+  <button class="card dm" type="button" id="xk7"><span class="ic" style="--t1:#2dd4bf;--t2:#0f766e"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.2"/><circle class="w" cx="12" cy="2.9" r="1.1"/><circle class="w" cx="12" cy="21.1" r="1.1"/><circle class="w" cx="2.9" cy="12" r="1.1"/><circle class="w" cx="21.1" cy="12" r="1.1"/><circle class="f" cx="12" cy="12" r="1.3"/></svg></span><div><b>আল্লাহর ৯৯টি নাম</b><span class="mu">সার্কেলে নাম ও অর্থ, ট্যাপ করে বা অটো প্লে</span></div></button>
 </section>
 
 <section class="pg" id="pg-qr" hidden>
@@ -1933,7 +1976,7 @@ if(NATIVE&&NA){
   setInterval(syncPhoneAlarms,5*60*1000); // ওয়াক্ত পার হলে পরের দিনেরটা বসাতে
 }
 /* ===== নতুন ভার্সনের বার্তা (GitHub Release দেখে) ===== */
-const APP_BUILD='75';
+const APP_BUILD='76';
 const UPD_REPO='cubcuddle99-dotcom/noor-namaz-apk';
 let updLast=0;
 function showUpdate(url){
@@ -3166,5 +3209,74 @@ let tm=0;window.wxHook=()=>{clearTimeout(tm);tm=setTimeout(()=>{show();load()},1
 show();setTimeout(()=>{const c=LS.g('wxc',null);if(c&&!D){D=c;show()}load()},1500);
 })();
 </script>
+<script id="nm99-js">
+/* আল্লাহর ৯৯টি নাম: সার্কেল, হাতে ট্যাপ, অটো প্লে, বাংলা/ইংরেজি (সাউন্ড নেই) */
+(function(){
+'use strict';
+var NM=["الرَّحْمَنُ|আর-রহমান|Ar-Rahman|পরম করুণাময়|The Most Gracious", "الرَّحِيمُ|আর-রহীম|Ar-Rahim|অতি দয়ালু|The Most Merciful", "الْمَلِكُ|আল-মালিক|Al-Malik|সর্বময় কর্তৃত্বের অধিপতি|The King and Sovereign", "الْقُدُّوسُ|আল-কুদ্দুস|Al-Quddus|অতি পবিত্র|The Most Holy", "السَّلَامُ|আস-সালাম|As-Salam|শান্তিদাতা|The Source of Peace", "الْمُؤْمِنُ|আল-মু'মিন|Al-Mu'min|নিরাপত্তাদাতা|The Granter of Security", "الْمُهَيْمِنُ|আল-মুহাইমিন|Al-Muhaymin|রক্ষক ও তত্ত্বাবধায়ক|The Guardian", "الْعَزِيزُ|আল-আযীয|Al-Aziz|পরাক্রমশালী|The Almighty", "الْجَبَّارُ|আল-জাব্বার|Al-Jabbar|প্রবল প্রতাপশালী|The Compeller", "الْمُتَكَبِّرُ|আল-মুতাকাব্বির|Al-Mutakabbir|মহিমান্বিত, শ্রেষ্ঠত্বের অধিকারী|The Supreme in Greatness", "الْخَالِقُ|আল-খালিক|Al-Khaliq|সৃষ্টিকর্তা|The Creator", "الْبَارِئُ|আল-বারি|Al-Bari'|উদ্ভাবনকর্তা|The Originator", "الْمُصَوِّرُ|আল-মুসাওয়ির|Al-Musawwir|রূপদানকারী|The Fashioner", "الْغَفَّارُ|আল-গাফ্ফার|Al-Ghaffar|বারবার ক্ষমাকারী|The Perpetual Forgiver", "الْقَهَّارُ|আল-কাহহার|Al-Qahhar|মহাপ্রতাপশালী, সবার উপর বিজয়ী|The Subduer", "الْوَهَّابُ|আল-ওয়াহহাব|Al-Wahhab|মহান দাতা|The Bestower", "الرَّزَّاقُ|আর-রায্যাক|Ar-Razzaq|রিযিকদাতা|The Provider", "الْفَتَّاحُ|আল-ফাত্তাহ|Al-Fattah|উন্মোচনকারী, মীমাংসাকারী|The Opener", "الْعَلِيمُ|আল-আলীম|Al-Alim|সর্বজ্ঞ|The All-Knowing", "الْقَابِضُ|আল-কাবিয|Al-Qabid|সংকুচিতকারী|The Withholder", "الْبَاسِطُ|আল-বাসিত|Al-Basit|প্রসারিতকারী|The Expander", "الْخَافِضُ|আল-খাফিয|Al-Khafid|অবনতকারী|The Abaser", "الرَّافِعُ|আর-রাফি|Ar-Rafi'|উন্নতকারী|The Exalter", "الْمُعِزُّ|আল-মুইয্য|Al-Mu'izz|সম্মানদাতা|The Giver of Honor", "الْمُذِلُّ|আল-মুযিল্ল|Al-Mudhill|লাঞ্ছনাদাতা|The Giver of Dishonor", "السَّمِيعُ|আস-সামী|As-Sami'|সর্বশ্রোতা|The All-Hearing", "الْبَصِيرُ|আল-বাসীর|Al-Basir|সর্বদ্রষ্টা|The All-Seeing", "الْحَكَمُ|আল-হাকাম|Al-Hakam|চূড়ান্ত বিচারক|The Judge", "الْعَدْلُ|আল-আদল|Al-'Adl|ন্যায়পরায়ণ|The Utterly Just", "اللَّطِيفُ|আল-লাতীফ|Al-Latif|সূক্ষ্মদর্শী, অতি সদয়|The Subtle and Gentle", "الْخَبِيرُ|আল-খাবীর|Al-Khabir|সর্ববিষয়ে অবগত|The All-Aware", "الْحَلِيمُ|আল-হালীম|Al-Halim|পরম সহনশীল|The Forbearing", "الْعَظِيمُ|আল-আযীম|Al-'Azim|মহামহিম|The Magnificent", "الْغَفُورُ|আল-গাফূর|Al-Ghafur|অতিশয় ক্ষমাশীল|The Great Forgiver", "الشَّكُورُ|আশ-শাকূর|Ash-Shakur|গুণগ্রাহী|The Most Appreciative", "الْعَلِيُّ|আল-আলী|Al-'Ali|সুউচ্চ|The Most High", "الْكَبِيرُ|আল-কাবীর|Al-Kabir|সর্বশ্রেষ্ঠ, মহান|The Most Great", "الْحَفِيظُ|আল-হাফীয|Al-Hafiz|মহান সংরক্ষক|The Preserver", "الْمُقِيتُ|আল-মুকীত|Al-Muqit|জীবিকা ও শক্তিদাতা|The Sustainer", "الْحَسِيبُ|আল-হাসীব|Al-Hasib|হিসাব গ্রহণকারী|The Reckoner", "الْجَلِيلُ|আল-জালীল|Al-Jalil|মহিমাময়|The Majestic", "الْكَرِيمُ|আল-কারীম|Al-Karim|পরম দানশীল, সম্মানিত|The Most Generous", "الرَّقِيبُ|আর-রাকীব|Ar-Raqib|সদা পর্যবেক্ষক|The Watchful", "الْمُجِيبُ|আল-মুজীব|Al-Mujib|দু'আ কবুলকারী|The Responsive One", "الْوَاسِعُ|আল-ওয়াসি|Al-Wasi'|সর্বব্যাপী, অসীম প্রাচুর্যময়|The All-Encompassing", "الْحَكِيمُ|আল-হাকীম|Al-Hakim|প্রজ্ঞাময়|The All-Wise", "الْوَدُودُ|আল-ওয়াদূদ|Al-Wadud|অতিশয় প্রেমময়|The Loving", "الْمَجِيدُ|আল-মাজীদ|Al-Majid|গৌরবময়, মহিমান্বিত|The Glorious", "الْبَاعِثُ|আল-বায়িস|Al-Ba'ith|পুনরুত্থানকারী|The Resurrector", "الشَّهِيدُ|আশ-শাহীদ|Ash-Shahid|সর্বসাক্ষী|The Witness", "الْحَقُّ|আল-হাক্ক|Al-Haqq|চিরসত্য|The Absolute Truth", "الْوَكِيلُ|আল-ওয়াকীল|Al-Wakil|কার্যনির্বাহক, ভরসাস্থল|The Trustee", "الْقَوِيُّ|আল-কাবিয়্যু|Al-Qawiyy|মহাশক্তিমান|The Most Strong", "الْمَتِينُ|আল-মাতীন|Al-Matin|সুদৃঢ়|The Firm", "الْوَلِيُّ|আল-ওয়ালী|Al-Waliyy|অভিভাবক ও বন্ধু|The Protecting Friend", "الْحَمِيدُ|আল-হামীদ|Al-Hamid|প্রশংসিত|The Praiseworthy", "الْمُحْصِي|আল-মুহসী|Al-Muhsi|সবকিছুর গণনাকারী|The Counter", "الْمُبْدِئُ|আল-মুবদি|Al-Mubdi'|প্রথম সৃষ্টিকারী|The Originator of Creation", "الْمُعِيدُ|আল-মুঈদ|Al-Mu'id|পুনরায় সৃষ্টিকারী|The Restorer", "الْمُحْيِي|আল-মুহয়ী|Al-Muhyi|জীবনদাতা|The Giver of Life", "الْمُمِيتُ|আল-মুমীত|Al-Mumit|মৃত্যুদাতা|The Bringer of Death", "الْحَيُّ|আল-হাইয়্যু|Al-Hayy|চিরঞ্জীব|The Ever-Living", "الْقَيُّومُ|আল-কাইয়্যূম|Al-Qayyum|সবকিছুর ধারক, চিরস্থায়ী|The Self-Subsisting", "الْوَاجِدُ|আল-ওয়াজিদ|Al-Wajid|সর্বপ্রাপ্ত, অভাবমুক্ত|The Finder", "الْمَاجِدُ|আল-মাজিদ|Al-Majid|মহা সম্মানিত|The Noble", "الْوَاحِدُ|আল-ওয়াহিদ|Al-Wahid|এক ও অদ্বিতীয়|The One", "الْأَحَدُ|আল-আহাদ|Al-Ahad|একক|The Unique", "الصَّمَدُ|আস-সামাদ|As-Samad|অমুখাপেক্ষী|The Eternal Refuge", "الْقَادِرُ|আল-কাদির|Al-Qadir|ক্ষমতাবান|The Capable", "الْمُقْتَدِرُ|আল-মুক্তাদির|Al-Muqtadir|সর্বশক্তিমান|The All-Powerful", "الْمُقَدِّمُ|আল-মুকাদ্দিম|Al-Muqaddim|অগ্রবর্তীকারী|The Expediter", "الْمُؤَخِّرُ|আল-মুআখখির|Al-Mu'akhkhir|পশ্চাদবর্তীকারী|The Delayer", "الْأَوَّلُ|আল-আউয়াল|Al-Awwal|আদি, সর্বপ্রথম|The First", "الْآخِرُ|আল-আখির|Al-Akhir|অন্ত, সর্বশেষ|The Last", "الظَّاهِرُ|আয-যাহির|Az-Zahir|প্রকাশ্য|The Manifest", "الْبَاطِنُ|আল-বাতিন|Al-Batin|গোপন|The Hidden", "الْوَالِي|আল-ওয়ালী|Al-Wali|শাসনকর্তা, পরিচালক|The Governor", "الْمُتَعَالِي|আল-মুতাআলী|Al-Muta'ali|সর্বোচ্চ মর্যাদাবান|The Most Exalted", "الْبَرُّ|আল-বার্র|Al-Barr|পরম হিতকারী|The Source of Goodness", "التَّوَّابُ|আত-তাওয়াব|At-Tawwab|তাওবা কবুলকারী|The Acceptor of Repentance", "الْمُنْتَقِمُ|আল-মুনতাকিম|Al-Muntaqim|ন্যায্য প্রতিশোধ গ্রহণকারী|The Avenger", "الْعَفُوُّ|আল-আফুউ|Al-'Afuww|মার্জনাকারী|The Pardoner", "الرَّءُوفُ|আর-রাঊফ|Ar-Ra'uf|অত্যন্ত স্নেহশীল|The Most Kind", "مَالِكُ الْمُلْكِ|মালিকুল মুলক|Malik-ul-Mulk|রাজত্বের মালিক|Owner of All Sovereignty", "ذُو الْجَلَالِ وَالْإِكْرَامِ|যুল-জালালি ওয়াল-ইকরাম|Dhul-Jalali wal-Ikram|মহিমা ও সম্মানের অধিকারী|Lord of Majesty and Generosity", "الْمُقْسِطُ|আল-মুকসিত|Al-Muqsit|ন্যায়বিচারক|The Equitable", "الْجَامِعُ|আল-জামি|Al-Jami'|একত্রকারী|The Gatherer", "الْغَنِيُّ|আল-গানী|Al-Ghani|অভাবমুক্ত, পরম ধনী|The Self-Sufficient", "الْمُغْنِي|আল-মুগনী|Al-Mughni|অভাব পূরণকারী|The Enricher", "الْمَانِعُ|আল-মানি|Al-Mani'|প্রতিরোধকারী|The Preventer", "الضَّارُّ|আদ-দার|Ad-Darr|ক্ষতির নিয়ন্ত্রক|The Distresser", "النَّافِعُ|আন-নাফি|An-Nafi'|উপকারের নিয়ন্ত্রক|The Benefactor", "النُّورُ|আন-নূর|An-Nur|আলো|The Light", "الْهَادِي|আল-হাদী|Al-Hadi|পথপ্রদর্শক|The Guide", "الْبَدِيعُ|আল-বাদী|Al-Badi'|অনুপম সৃষ্টিকর্তা|The Incomparable Originator", "الْبَاقِي|আল-বাকী|Al-Baqi|চিরস্থায়ী|The Everlasting", "الْوَارِثُ|আল-ওয়ারিস|Al-Warith|চূড়ান্ত উত্তরাধিকারী|The Inheritor", "الرَّشِيدُ|আর-রাশীদ|Ar-Rashid|সঠিক পথের দিশারী|The Guide to the Right Path", "الصَّبُورُ|আস-সাবূর|As-Sabur|পরম ধৈর্যশীল|The Most Patient"].map(function(s){return s.split('|')});
+var N=99,STEP=360/N,KEY='nm99v3',EN0=!!window.__EN;
+var st={i:0,spd:1,lang:EN0?'en':'bn'};
+try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&typeof o==='object'){if(o.i>=0&&o.i<N)st.i=o.i|0;if(o.spd>=0&&o.spd<=2)st.spd=o.spd|0}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({i:st.i,spd:st.spd}))}catch(e){}}
+var tile=document.getElementById('xk7');if(!tile)return;
+var EN=function(){return st.lang==='en'},T=function(b,e){return EN()?e:b};
+var num=function(n){return EN()?String(n):String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})};
+var auto=false,tok=0,tmr=null,R=0,wl=null;
+var IC={prev:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zM20 6v12L9.5 12z"/></svg>',next:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM4 6l10.5 6L4 18z"/></svg>',play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>'};
+var dots='';for(var k=0;k<N;k++){var a=k*STEP*Math.PI/180;dots+='<circle cx="'+(180+92*Math.sin(a)).toFixed(2)+'" cy="'+(180-92*Math.cos(a)).toFixed(2)+'" r="1.6"/>'}
+var ov=document.createElement('div');ov.id='nm99';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+ov.innerHTML='<div class="mtb"><div class="mth"><b id="nmt"></b><button class="btn" id="nmx" type="button" aria-label="Close">✕</button></div><div class="mts">'
++'<div class="nm-top"><span class="nm-cnt" id="nmc"></span></div><div class="nm-pr"><i id="nmp"></i></div>'
++'<div class="nm-w"><svg id="nmsv" viewBox="0 0 360 360" role="img" aria-label="99 Names"><defs><radialGradient id="nmg" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#4B1FB0"/><stop offset="1" stop-color="#1B0B4A"/></radialGradient></defs>'
++'<circle cx="180" cy="180" r="170" fill="none" stroke="rgba(242,193,78,.28)" stroke-width="1"/><circle cx="180" cy="180" r="168" fill="url(#nmg)" stroke="rgba(242,193,78,.5)" stroke-width="1"/>'
++'<g id="nmr"></g><circle cx="180" cy="180" r="100" fill="#22105C" stroke="rgba(242,193,78,.45)" stroke-width="1"/>'
++'<g id="nmd">'+dots+'</g><rect x="174.5" y="12" width="11" height="65" rx="3" fill="rgba(242,193,78,.14)" stroke="#F2C14E" stroke-width="1.2" pointer-events="none"/><path d="M172 0h16l-8 12z" fill="#F2C14E" pointer-events="none"/></svg>'
++'<div class="nm-face" id="nmf"><div class="nm-ar" id="nmar"></div><div class="nm-nm" id="nmnm"></div></div></div>'
++'<div class="nm-mean"><small id="nmlb"></small><b id="nmmn"></b></div>'
++'<div class="nm-ctl"><button type="button" id="nmpv" aria-label="Previous">'+IC.prev+'</button><button type="button" class="nm-p" id="nmpl"></button><button type="button" id="nmnx" aria-label="Next">'+IC.next+'</button></div>'
++'<div class="nm-opt"><button type="button" id="nmsp"></button><button type="button" id="nmlg"></button></div>'
++'<p class="nm-hint" id="nmhn"></p></div></div>';
+document.body.appendChild(ov);
+var $=function(id){return document.getElementById(id)};
+var ring=$('nmr'),dg=$('nmd').children;
+function buildRing(){var h='';for(var i=0;i<N;i++){var nm=EN()?NM[i][2]:NM[i][1],long=Array.from(nm).length>13;
+ h+='<text data-i="'+i+'" transform="translate(180 180) rotate('+(i*STEP).toFixed(3)+') translate(0 -106) rotate(-90)"'+(long?' textLength="58" lengthAdjust="spacingAndGlyphs"':'')+'>'+nm.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</text>'}
+ ring.innerHTML=h}
+function rot(snap){if(snap)ring.style.transition='none';ring.style.transform='rotate('+R+'deg)';if(snap){void ring.getBoundingClientRect();ring.style.transition=''}}
+function render(){var n=NM[st.i],i=st.i;
+ $('nmt').textContent=T('আল্লাহর ৯৯টি নাম','99 Names of Allah');
+ $('nmar').textContent=n[0];$('nmar').className='nm-ar'+(n[0].length>14?' lg':'');
+ $('nmnm').textContent=EN()?n[2]:n[1];$('nmmn').textContent=EN()?n[4]:n[3];$('nmlb').textContent=T('অর্থ','MEANING');
+ $('nmc').textContent=num(i+1)+' / '+num(N);$('nmp').style.width=((i+1)/N*100)+'%';
+ var tx=ring.children;for(var j=0;j<tx.length;j++)tx[j].setAttribute('class',j===i?'on':'');
+ for(var d=0;d<dg.length;d++)dg[d].setAttribute('class',d<=i?'on':'');
+ var fl=[$('nmar'),$('nmnm'),$('nmmn')];for(var q=0;q<fl.length;q++){fl[q].classList.remove('nm-fl');void fl[q].offsetWidth;fl[q].classList.add('nm-fl')}
+ ui()}
+function ui(){var pl=$('nmpl');pl.innerHTML=auto?IC.pause:IC.play;pl.setAttribute('aria-label',auto?T('থামান','Pause'):T('অটো প্লে','Auto play'));pl.title=pl.getAttribute('aria-label');
+ $('nmsp').textContent=T('গতি: ','Speed: ')+[T('ধীর','Slow'),T('মাঝারি','Normal'),T('দ্রুত','Fast')][st.spd];
+ $('nmlg').textContent=EN()?'বাংলা':'English';
+ $('nmhn').textContent=T('সার্কেলে ট্যাপ করে বা ‹ › বাটনে নাম বেছে নিন। অটো বাটন (▶) চাপলে নামগুলো নিজে নিজে একটার পর একটা ভেসে উঠবে।','Tap the circle or use the arrows to pick a name. Press the auto button (▶) and the names appear one after another by themselves.')}
+function halt(){tok++;clearTimeout(tmr)}
+function run(){var my=tok,dw=[4,6.5,9][st.spd];
+ tmr=setTimeout(function(){if(my!==tok||!auto)return;if(st.i>=N-1){setAuto(false);return}show(st.i+1)},dw*1000)}
+function show(i){i=((i%N)+N)%N;var diff=i-st.i,d=((diff%N)+N+49)%N-49;R-=d*STEP;st.i=i;rot(false);render();save();halt();if(auto)run()}
+function setAuto(on){auto=on;ui();if(on){lock();if(st.i>=N-1)show(0);else{halt();run()}}else{halt();unlock()}}
+function lock(){try{if(navigator.wakeLock&&!wl)navigator.wakeLock.request('screen').then(function(l){wl=l;l.addEventListener('release',function(){wl=null})}).catch(function(){})}catch(e){}}
+function unlock(){try{if(wl){wl.release();wl=null}}catch(e){}}
+function openN(){ov.hidden=false;buildRing();R=-st.i*STEP;rot(true);render()}
+function closeN(){ov.hidden=true;auto=false;halt();unlock();ui()}
+tile.onclick=openN;$('nmx').onclick=closeN;ov.addEventListener('click',function(e){if(e.target===ov)closeN()});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)closeN()});
+$('nmpl').onclick=function(){setAuto(!auto)};
+$('nmpv').onclick=function(){show(st.i-1)};$('nmnx').onclick=function(){show(st.i+1)};
+$('nmsp').onclick=function(){st.spd=(st.spd+1)%3;save();ui()};
+$('nmlg').onclick=function(){st.lang=EN()?'bn':'en';buildRing();render();halt();if(auto)run()};
+$('nmsv').addEventListener('click',function(e){var sv=$('nmsv'),r=sv.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),dist=Math.sqrt(dx*dx+dy*dy)/(r.width/360);
+ if(dist<100||dist>172)return;var th=Math.atan2(dx,-dy)*180/Math.PI;show(st.i+Math.round(th/STEP))});
+document.addEventListener('visibilitychange',function(){if(document.hidden)return;if(auto)lock()});
+if(EN0){var b=tile.querySelector('b'),m=tile.querySelector('.mu');if(b)b.textContent='99 Names of Allah';if(m)m.textContent='Names and meanings, tap or auto-play'}
+})();
+</script>
+
 </body>
 </html>
