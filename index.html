@@ -992,6 +992,10 @@ html.wxo{overflow:hidden}
 .nm-opt button svg{width:18px;height:18px;fill:currentColor}
 .nm-opt button.on{background:var(--acg);color:var(--onac);border-color:transparent}
 .nm-hint{margin-top:10px;text-align:center;font-size:12.5px;color:var(--mu);line-height:1.6}
+.nm-st{margin:10px 4px 0;padding:10px 12px;border-radius:14px;font-size:13px;line-height:1.65;font-weight:600;color:var(--ink);background:var(--acs);border:1px solid var(--curbd)}
+.nm-st.bad{background:rgba(214,69,90,.12);border-color:rgba(214,69,90,.5)}
+@keyframes nmFl{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
+.nm-fl{animation:nmFl .55s cubic-bezier(.22,.8,.3,1) both}
 </style>
 </head>
 <body>
@@ -1974,7 +1978,7 @@ if(NATIVE&&NA){
   setInterval(syncPhoneAlarms,5*60*1000); // ওয়াক্ত পার হলে পরের দিনেরটা বসাতে
 }
 /* ===== নতুন ভার্সনের বার্তা (GitHub Release দেখে) ===== */
-const APP_BUILD='72';
+const APP_BUILD='73';
 const UPD_REPO='cubcuddle99-dotcom/noor-namaz-apk';
 let updLast=0;
 function showUpdate(url){
@@ -3212,8 +3216,8 @@ show();setTimeout(()=>{const c=LS.g('wxc',null);if(c&&!D){D=c;show()}load()},150
 (function(){
 'use strict';
 var NM=["الرَّحْمَنُ|আর-রহমান|Ar-Rahman|পরম করুণাময়|The Most Gracious", "الرَّحِيمُ|আর-রহীম|Ar-Rahim|অতি দয়ালু|The Most Merciful", "الْمَلِكُ|আল-মালিক|Al-Malik|সর্বময় কর্তৃত্বের অধিপতি|The King and Sovereign", "الْقُدُّوسُ|আল-কুদ্দুস|Al-Quddus|অতি পবিত্র|The Most Holy", "السَّلَامُ|আস-সালাম|As-Salam|শান্তিদাতা|The Source of Peace", "الْمُؤْمِنُ|আল-মু'মিন|Al-Mu'min|নিরাপত্তাদাতা|The Granter of Security", "الْمُهَيْمِنُ|আল-মুহাইমিন|Al-Muhaymin|রক্ষক ও তত্ত্বাবধায়ক|The Guardian", "الْعَزِيزُ|আল-আযীয|Al-Aziz|পরাক্রমশালী|The Almighty", "الْجَبَّارُ|আল-জাব্বার|Al-Jabbar|প্রবল প্রতাপশালী|The Compeller", "الْمُتَكَبِّرُ|আল-মুতাকাব্বির|Al-Mutakabbir|মহিমান্বিত, শ্রেষ্ঠত্বের অধিকারী|The Supreme in Greatness", "الْخَالِقُ|আল-খালিক|Al-Khaliq|সৃষ্টিকর্তা|The Creator", "الْبَارِئُ|আল-বারি|Al-Bari'|উদ্ভাবনকর্তা|The Originator", "الْمُصَوِّرُ|আল-মুসাওয়ির|Al-Musawwir|রূপদানকারী|The Fashioner", "الْغَفَّارُ|আল-গাফ্ফার|Al-Ghaffar|বারবার ক্ষমাকারী|The Perpetual Forgiver", "الْقَهَّارُ|আল-কাহহার|Al-Qahhar|মহাপ্রতাপশালী, সবার উপর বিজয়ী|The Subduer", "الْوَهَّابُ|আল-ওয়াহহাব|Al-Wahhab|মহান দাতা|The Bestower", "الرَّزَّاقُ|আর-রায্যাক|Ar-Razzaq|রিযিকদাতা|The Provider", "الْفَتَّاحُ|আল-ফাত্তাহ|Al-Fattah|উন্মোচনকারী, মীমাংসাকারী|The Opener", "الْعَلِيمُ|আল-আলীম|Al-Alim|সর্বজ্ঞ|The All-Knowing", "الْقَابِضُ|আল-কাবিয|Al-Qabid|সংকুচিতকারী|The Withholder", "الْبَاسِطُ|আল-বাসিত|Al-Basit|প্রসারিতকারী|The Expander", "الْخَافِضُ|আল-খাফিয|Al-Khafid|অবনতকারী|The Abaser", "الرَّافِعُ|আর-রাফি|Ar-Rafi'|উন্নতকারী|The Exalter", "الْمُعِزُّ|আল-মুইয্য|Al-Mu'izz|সম্মানদাতা|The Giver of Honor", "الْمُذِلُّ|আল-মুযিল্ল|Al-Mudhill|লাঞ্ছনাদাতা|The Giver of Dishonor", "السَّمِيعُ|আস-সামী|As-Sami'|সর্বশ্রোতা|The All-Hearing", "الْبَصِيرُ|আল-বাসীর|Al-Basir|সর্বদ্রষ্টা|The All-Seeing", "الْحَكَمُ|আল-হাকাম|Al-Hakam|চূড়ান্ত বিচারক|The Judge", "الْعَدْلُ|আল-আদল|Al-'Adl|ন্যায়পরায়ণ|The Utterly Just", "اللَّطِيفُ|আল-লাতীফ|Al-Latif|সূক্ষ্মদর্শী, অতি সদয়|The Subtle and Gentle", "الْخَبِيرُ|আল-খাবীর|Al-Khabir|সর্ববিষয়ে অবগত|The All-Aware", "الْحَلِيمُ|আল-হালীম|Al-Halim|পরম সহনশীল|The Forbearing", "الْعَظِيمُ|আল-আযীম|Al-'Azim|মহামহিম|The Magnificent", "الْغَفُورُ|আল-গাফূর|Al-Ghafur|অতিশয় ক্ষমাশীল|The Great Forgiver", "الشَّكُورُ|আশ-শাকূর|Ash-Shakur|গুণগ্রাহী|The Most Appreciative", "الْعَلِيُّ|আল-আলী|Al-'Ali|সুউচ্চ|The Most High", "الْكَبِيرُ|আল-কাবীর|Al-Kabir|সর্বশ্রেষ্ঠ, মহান|The Most Great", "الْحَفِيظُ|আল-হাফীয|Al-Hafiz|মহান সংরক্ষক|The Preserver", "الْمُقِيتُ|আল-মুকীত|Al-Muqit|জীবিকা ও শক্তিদাতা|The Sustainer", "الْحَسِيبُ|আল-হাসীব|Al-Hasib|হিসাব গ্রহণকারী|The Reckoner", "الْجَلِيلُ|আল-জালীল|Al-Jalil|মহিমাময়|The Majestic", "الْكَرِيمُ|আল-কারীম|Al-Karim|পরম দানশীল, সম্মানিত|The Most Generous", "الرَّقِيبُ|আর-রাকীব|Ar-Raqib|সদা পর্যবেক্ষক|The Watchful", "الْمُجِيبُ|আল-মুজীব|Al-Mujib|দু'আ কবুলকারী|The Responsive One", "الْوَاسِعُ|আল-ওয়াসি|Al-Wasi'|সর্বব্যাপী, অসীম প্রাচুর্যময়|The All-Encompassing", "الْحَكِيمُ|আল-হাকীম|Al-Hakim|প্রজ্ঞাময়|The All-Wise", "الْوَدُودُ|আল-ওয়াদূদ|Al-Wadud|অতিশয় প্রেমময়|The Loving", "الْمَجِيدُ|আল-মাজীদ|Al-Majid|গৌরবময়, মহিমান্বিত|The Glorious", "الْبَاعِثُ|আল-বায়িস|Al-Ba'ith|পুনরুত্থানকারী|The Resurrector", "الشَّهِيدُ|আশ-শাহীদ|Ash-Shahid|সর্বসাক্ষী|The Witness", "الْحَقُّ|আল-হাক্ক|Al-Haqq|চিরসত্য|The Absolute Truth", "الْوَكِيلُ|আল-ওয়াকীল|Al-Wakil|কার্যনির্বাহক, ভরসাস্থল|The Trustee", "الْقَوِيُّ|আল-কাবিয়্যু|Al-Qawiyy|মহাশক্তিমান|The Most Strong", "الْمَتِينُ|আল-মাতীন|Al-Matin|সুদৃঢ়|The Firm", "الْوَلِيُّ|আল-ওয়ালী|Al-Waliyy|অভিভাবক ও বন্ধু|The Protecting Friend", "الْحَمِيدُ|আল-হামীদ|Al-Hamid|প্রশংসিত|The Praiseworthy", "الْمُحْصِي|আল-মুহসী|Al-Muhsi|সবকিছুর গণনাকারী|The Counter", "الْمُبْدِئُ|আল-মুবদি|Al-Mubdi'|প্রথম সৃষ্টিকারী|The Originator of Creation", "الْمُعِيدُ|আল-মুঈদ|Al-Mu'id|পুনরায় সৃষ্টিকারী|The Restorer", "الْمُحْيِي|আল-মুহয়ী|Al-Muhyi|জীবনদাতা|The Giver of Life", "الْمُمِيتُ|আল-মুমীত|Al-Mumit|মৃত্যুদাতা|The Bringer of Death", "الْحَيُّ|আল-হাইয়্যু|Al-Hayy|চিরঞ্জীব|The Ever-Living", "الْقَيُّومُ|আল-কাইয়্যূম|Al-Qayyum|সবকিছুর ধারক, চিরস্থায়ী|The Self-Subsisting", "الْوَاجِدُ|আল-ওয়াজিদ|Al-Wajid|সর্বপ্রাপ্ত, অভাবমুক্ত|The Finder", "الْمَاجِدُ|আল-মাজিদ|Al-Majid|মহা সম্মানিত|The Noble", "الْوَاحِدُ|আল-ওয়াহিদ|Al-Wahid|এক ও অদ্বিতীয়|The One", "الْأَحَدُ|আল-আহাদ|Al-Ahad|একক|The Unique", "الصَّمَدُ|আস-সামাদ|As-Samad|অমুখাপেক্ষী|The Eternal Refuge", "الْقَادِرُ|আল-কাদির|Al-Qadir|ক্ষমতাবান|The Capable", "الْمُقْتَدِرُ|আল-মুক্তাদির|Al-Muqtadir|সর্বশক্তিমান|The All-Powerful", "الْمُقَدِّمُ|আল-মুকাদ্দিম|Al-Muqaddim|অগ্রবর্তীকারী|The Expediter", "الْمُؤَخِّرُ|আল-মুআখখির|Al-Mu'akhkhir|পশ্চাদবর্তীকারী|The Delayer", "الْأَوَّلُ|আল-আউয়াল|Al-Awwal|আদি, সর্বপ্রথম|The First", "الْآخِرُ|আল-আখির|Al-Akhir|অন্ত, সর্বশেষ|The Last", "الظَّاهِرُ|আয-যাহির|Az-Zahir|প্রকাশ্য|The Manifest", "الْبَاطِنُ|আল-বাতিন|Al-Batin|গোপন|The Hidden", "الْوَالِي|আল-ওয়ালী|Al-Wali|শাসনকর্তা, পরিচালক|The Governor", "الْمُتَعَالِي|আল-মুতাআলী|Al-Muta'ali|সর্বোচ্চ মর্যাদাবান|The Most Exalted", "الْبَرُّ|আল-বার্র|Al-Barr|পরম হিতকারী|The Source of Goodness", "التَّوَّابُ|আত-তাওয়াব|At-Tawwab|তাওবা কবুলকারী|The Acceptor of Repentance", "الْمُنْتَقِمُ|আল-মুনতাকিম|Al-Muntaqim|ন্যায্য প্রতিশোধ গ্রহণকারী|The Avenger", "الْعَفُوُّ|আল-আফুউ|Al-'Afuww|মার্জনাকারী|The Pardoner", "الرَّءُوفُ|আর-রাঊফ|Ar-Ra'uf|অত্যন্ত স্নেহশীল|The Most Kind", "مَالِكُ الْمُلْكِ|মালিকুল মুলক|Malik-ul-Mulk|রাজত্বের মালিক|Owner of All Sovereignty", "ذُو الْجَلَالِ وَالْإِكْرَامِ|যুল-জালালি ওয়াল-ইকরাম|Dhul-Jalali wal-Ikram|মহিমা ও সম্মানের অধিকারী|Lord of Majesty and Generosity", "الْمُقْسِطُ|আল-মুকসিত|Al-Muqsit|ন্যায়বিচারক|The Equitable", "الْجَامِعُ|আল-জামি|Al-Jami'|একত্রকারী|The Gatherer", "الْغَنِيُّ|আল-গানী|Al-Ghani|অভাবমুক্ত, পরম ধনী|The Self-Sufficient", "الْمُغْنِي|আল-মুগনী|Al-Mughni|অভাব পূরণকারী|The Enricher", "الْمَانِعُ|আল-মানি|Al-Mani'|প্রতিরোধকারী|The Preventer", "الضَّارُّ|আদ-দার|Ad-Darr|ক্ষতির নিয়ন্ত্রক|The Distresser", "النَّافِعُ|আন-নাফি|An-Nafi'|উপকারের নিয়ন্ত্রক|The Benefactor", "النُّورُ|আন-নূর|An-Nur|আলো|The Light", "الْهَادِي|আল-হাদী|Al-Hadi|পথপ্রদর্শক|The Guide", "الْبَدِيعُ|আল-বাদী|Al-Badi'|অনুপম সৃষ্টিকর্তা|The Incomparable Originator", "الْبَاقِي|আল-বাকী|Al-Baqi|চিরস্থায়ী|The Everlasting", "الْوَارِثُ|আল-ওয়ারিস|Al-Warith|চূড়ান্ত উত্তরাধিকারী|The Inheritor", "الرَّشِيدُ|আর-রাশীদ|Ar-Rashid|সঠিক পথের দিশারী|The Guide to the Right Path", "الصَّبُورُ|আস-সাবূর|As-Sabur|পরম ধৈর্যশীল|The Most Patient"].map(function(s){return s.split('|')});
-var N=99,STEP=360/N,KEY='nm99v1',EN0=!!window.__EN;
-var st={i:0,snd:true,spd:1,lang:EN0?'en':'bn'};
+var N=99,STEP=360/N,KEY='nm99v2',EN0=!!window.__EN;
+var st={i:0,snd:false,spd:1,lang:EN0?'en':'bn'};
 try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&typeof o==='object'){if(o.i>=0&&o.i<N)st.i=o.i|0;if(typeof o.snd==='boolean')st.snd=o.snd;if(o.spd>=0&&o.spd<=2)st.spd=o.spd|0}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({i:st.i,snd:st.snd,spd:st.spd}))}catch(e){}}
 var tile=document.getElementById('xk7');if(!tile)return;
@@ -3234,8 +3238,8 @@ ov.innerHTML='<div class="mtb"><div class="mth"><b id="nmt"></b><button class="b
 +'<div class="nm-face" id="nmf" role="button" tabindex="0"><div class="nm-ar" id="nmar"></div><div class="nm-nm" id="nmnm"></div></div></div>'
 +'<div class="nm-mean"><small id="nmlb"></small><b id="nmmn"></b></div>'
 +'<div class="nm-ctl"><button type="button" id="nmpv" aria-label="Previous">'+IC.prev+'</button><button type="button" class="nm-p" id="nmpl"></button><button type="button" id="nmnx" aria-label="Next">'+IC.next+'</button></div>'
-+'<div class="nm-opt"><button type="button" id="nmsn"></button><button type="button" id="nmsp"></button><button type="button" id="nmlg"></button></div>'
-+'<p class="nm-hint" id="nmhn"></p></div></div>';
++'<div class="nm-opt"><button type="button" id="nmsn"></button><button type="button" id="nmsp"></button><button type="button" id="nmlg"></button><button type="button" id="nmts"></button></div>'
++'<p class="nm-st" id="nmst" style="display:none"></p><p class="nm-hint" id="nmhn"></p></div></div>';
 document.body.appendChild(ov);
 var $=function(id){return document.getElementById(id)};
 var ring=$('nmr'),dg=$('nmd').children;
@@ -3250,22 +3254,46 @@ function render(){var n=NM[st.i],i=st.i;
  $('nmc').textContent=num(i+1)+' / '+num(N);$('nmp').style.width=((i+1)/N*100)+'%';
  var tx=ring.children;for(var j=0;j<tx.length;j++)tx[j].setAttribute('class',j===i?'on':'');
  for(var d=0;d<dg.length;d++)dg[d].setAttribute('class',d<=i?'on':'');
+ var fl=[$('nmar'),$('nmnm'),$('nmmn')];for(var q=0;q<fl.length;q++){fl[q].classList.remove('nm-fl');void fl[q].offsetWidth;fl[q].classList.add('nm-fl')}
  ui()}
 function ui(){var pl=$('nmpl');pl.innerHTML=auto?IC.pause:IC.play;pl.setAttribute('aria-label',auto?T('থামান','Pause'):T('অটো প্লে','Auto play'));pl.title=pl.getAttribute('aria-label');
  var sn=$('nmsn');sn.innerHTML=(st.snd?IC.on:IC.off)+'<span>'+(st.snd?T('সাউন্ড চালু','Sound on'):T('সাউন্ড বন্ধ','Sound off'))+'</span>';sn.className=st.snd?'on':'';
  $('nmsp').textContent=T('গতি: ','Speed: ')+[T('ধীর','Slow'),T('মাঝারি','Normal'),T('দ্রুত','Fast')][st.spd];
- $('nmlg').textContent=EN()?'বাংলা':'English';
- $('nmhn').textContent=(SS?T('সার্কেলে ট্যাপ করে নাম বেছে নিন, মাঝের নামে ট্যাপ করলে শোনা যাবে। আরবি ভয়েস না থাকলে ফোন বাংলা উচ্চারণ পড়ে শোনাবে। ভয়েস আপনার ফোনের নিজস্ব সাউন্ড ইঞ্জিনে চলে।','Tap the circle to pick a name; tap the centre to listen. If your phone has no Arabic voice, the transliteration is read instead. Voice uses your phone’s own speech engine.'):T('এই ব্রাউজারে ভয়েস সাপোর্ট নেই। শুধু অটো স্লাইড চলবে।','Voice is not supported in this browser. Only auto-slide will run.'))}
+ $('nmlg').textContent=EN()?'বাংলা':'English';$('nmts').textContent=T('সাউন্ড টেস্ট','Test sound');
+ $('nmts').style.display=st.snd?'':'none';if(!st.snd){setSt('')}
+ $('nmhn').textContent=(!st.snd?T('সার্কেলে ট্যাপ করে বা ‹ › বাটনে নাম বেছে নিন। অটো বাটন (▶) চাপলে নামগুলো নিজে নিজে একটার পর একটা ভেসে উঠবে। সাউন্ড লাগলে "সাউন্ড বন্ধ" বাটন চেপে চালু করুন।','Tap the circle or use the arrows to pick a name. Press the auto button (▶) and the names appear one after another by themselves. Turn sound on with the sound button if you want it.'):SS?T('সার্কেলে ট্যাপ করে নাম বেছে নিন, মাঝের নামে ট্যাপ করলে শোনা যাবে। আরবি ভয়েস না থাকলে ফোন বাংলা উচ্চারণ পড়ে শোনাবে। ভয়েস আপনার ফোনের নিজস্ব সাউন্ড ইঞ্জিনে চলে।','Tap the circle to pick a name; tap the centre to listen. If your phone has no Arabic voice, the transliteration is read instead. Voice uses your phone’s own speech engine.'):T('এই ব্রাউজারে ফোনের ভয়েস সাপোর্ট নেই। Chrome-এ খুলুন, অথবা names ফোল্ডারে অডিও ফাইল (01.mp3 – 99.mp3) রাখুন।','This browser has no phone voice support. Open in Chrome, or put audio files (01.mp3 to 99.mp3) in a names folder.'))}
 /* সাউন্ড */
-function halt(){tok++;clearTimeout(tmr);try{if(SS)speechSynthesis.cancel()}catch(e){}}
+var AUD=null,cur=null;
+function halt(){tok++;clearTimeout(tmr);try{if(cur){cur.onended=cur.onerror=null;cur.pause();cur=null}}catch(e){}try{if(SS)speechSynthesis.cancel()}catch(e){}}
 function voice(c){try{var vs=speechSynthesis.getVoices()||[];for(var i=0;i<vs.length;i++){if(vs[i].lang&&vs[i].lang.toLowerCase().replace('_','-').indexOf(c)===0)return vs[i]}}catch(e){}return null}
-function say(text,lang,done){var fin=false,tm;function f(){if(fin)return;fin=true;clearTimeout(tm);done()}
- try{var u=new SpeechSynthesisUtterance(text);u.lang=lang;var v=voice(lang.slice(0,2));if(v){u.voice=v;u.lang=v.lang}u.rate=.8;u.onend=f;u.onerror=f;tm=setTimeout(f,12000);speechSynthesis.speak(u)}catch(e){f()}}
-function speak(my,cb){if(!SS){cb();return}
- setTimeout(function(){if(my!==tok)return;var n=NM[st.i],en=EN(),ar=!!voice('ar');
-  var f=ar?[n[0],'ar-SA']:(en?[n[2],'en-US']:[n[1].replace(/-/g,' '),'bn-BD']);
-  say(f[0],f[1],function(){if(my!==tok)return;setTimeout(function(){if(my!==tok)return;say(en?n[4]:n[3],en?'en-US':'bn-BD',function(){if(my!==tok)return;cb()})},250)})},90)}
-function run(){var my=tok,gap=[1.2,2.2,3.5][st.spd],dw=[4,6.5,9][st.spd],snd=st.snd&&SS;
+function say(text,lang,done,fail){var fin=false,started=false,t0=Date.now(),tm;
+ function f(ok){if(fin)return;fin=true;clearTimeout(tm);if(ok)done();else(fail||done)()}
+ try{var u=new SpeechSynthesisUtterance(text);u.lang=lang;var v=voice(lang.slice(0,2));if(v){u.voice=v;u.lang=v.lang}u.rate=.8;u.volume=1;
+  u.onstart=function(){started=true};
+  u.onend=function(){f(started||Date.now()-t0>450)};
+  u.onerror=function(e){var er=e&&e.error;f(er==='canceled'||er==='interrupted')};
+  tm=setTimeout(function(){f(started)},12000);speechSynthesis.speak(u)}catch(e){f(false)}}
+function msgFail(){return T('এই ফোন/ব্রাউজার থেকে ভয়েস বের হচ্ছে না। (১) মিডিয়া ভলিউম বাড়ান ও সাইলেন্ট মোড বন্ধ করুন। (২) ফোনের সেটিংসে "টেক্সট-টু-স্পিচ" খুঁজে Google Speech Services চালু করে ভাষার ডাটা ডাউনলোড করুন। (৩) অ্যাপটি Chrome ব্রাউজারে খুলুন (Facebook/Messenger-এর ভেতরের ব্রাউজারে ভয়েস চলে না)। (৪) অথবা index.html-এর পাশে names ফোল্ডারে 01.mp3 থেকে 99.mp3 অডিও ফাইল রাখুন।','No voice comes out on this phone/browser. (1) Raise the media volume and turn off silent mode. (2) In phone Settings search "Text-to-speech", enable Google Speech Services and download the language data. (3) Open the app in Chrome (in-app browsers such as Facebook/Messenger have no voice). (4) Or put audio files 01.mp3 to 99.mp3 in a names folder next to index.html.')}
+function setSt(m,bad){var e=$('nmst');if(!e)return;e.textContent=m||'';e.style.display=m?'block':'none';e.className='nm-st'+(bad?' bad':'')}
+function speak(my,cb){
+ var n=NM[st.i],en=EN(),any=false,used=false;
+ function fin(){if(my!==tok)return;setSt(any?'':msgFail(),!any);cb()}
+ function mean(){if(my!==tok)return;if(!SS){fin();return}
+  setTimeout(function(){if(my!==tok)return;say(en?n[4]:n[3],en?'en-US':'bn-BD',function(){any=true;fin()},function(){if(en){fin();return}say(n[4],'en-US',function(){any=true;fin()},fin)})},250)}
+ function tts(){if(my!==tok)return;if(!SS){fin();return}var opts=[];
+  if(voice('ar'))opts.push([n[0],'ar-SA']);
+  opts.push(en?[n[2],'en-US']:[n[1].replace(/-/g,' '),'bn-BD']);
+  if(!en)opts.push([n[2],'en-US']);
+  (function tryN(k){if(my!==tok)return;if(k>=opts.length){mean();return}say(opts[k][0],opts[k][1],function(){any=true;mean()},function(){tryN(k+1)})})(0)}
+ function startTts(){if(used)return;used=true;tts()}
+ setTimeout(function(){if(my!==tok)return;
+  if(AUD===false){startTts();return}
+  try{var a=new Audio('names/'+(st.i<9?'0':'')+(st.i+1)+'.mp3');cur=a;
+   a.onended=function(){if(my!==tok||used)return;used=true;AUD=true;any=true;mean()};
+   a.onerror=function(){if(my!==tok)return;AUD=false;startTts()};
+   var pr=a.play();if(pr&&pr.catch)pr.catch(function(){if(my===tok&&!used&&AUD!==true)startTts()})}catch(e){startTts()}
+ },90)}
+function run(){var my=tok,gap=[1.2,2.2,3.5][st.spd],dw=[4,6.5,9][st.spd],snd=st.snd;
  function after(){if(my!==tok||!auto)return;tmr=setTimeout(function(){if(my!==tok||!auto)return;if(st.i>=N-1){setAuto(false);return}show(st.i+1,true)},(snd?gap:dw)*1000)}
  if(snd)speak(my,after);else after()}
 function show(i,play){i=((i%N)+N)%N;var diff=i-st.i,d=((diff%N)+N+49)%N-49;R-=d*STEP;st.i=i;rot(false);render();save();halt();if(auto||(play&&st.snd))run()}
@@ -3281,6 +3309,7 @@ $('nmpl').onclick=function(){setAuto(!auto)};
 $('nmpv').onclick=function(){show(st.i-1,true)};$('nmnx').onclick=function(){show(st.i+1,true)};
 $('nmf').onclick=function(){show(st.i,true)};$('nmf').onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(st.i,true)}};
 $('nmsn').onclick=function(){st.snd=!st.snd;save();halt();ui();if(auto)run()};
+$('nmts').onclick=function(){halt();if(!SS){setSt(msgFail(),true);return}var my=tok;setSt(T('টেস্ট চলছে… ইংরেজিতে "Allah" শোনা গেলে ভয়েস ঠিক আছে।','Testing… if you hear "Allah", the voice works.'),false);say('Allah','en-US',function(){if(my===tok)setSt(T('ভয়েস কাজ করছে ✓ (কিছু না শুনলে মিডিয়া ভলিউম বাড়ান)','Voice is working ✓ (if you heard nothing, raise the media volume)'),false)},function(){if(my===tok)setSt(msgFail(),true)})};
 $('nmsp').onclick=function(){st.spd=(st.spd+1)%3;save();ui()};
 $('nmlg').onclick=function(){st.lang=EN()?'bn':'en';buildRing();render();halt();if(auto)run()};
 $('nmsv').addEventListener('click',function(e){var sv=$('nmsv'),r=sv.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),dist=Math.sqrt(dx*dx+dy*dy)/(r.width/360);
